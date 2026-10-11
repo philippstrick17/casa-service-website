@@ -45,6 +45,7 @@ export default function Hero() {
             alt="Gebäude mit gepflegter Außenanlage im Rhein-Sieg-Kreis"
             width="940"
             height="500"
+            fetchPriority="high"
           />
           <ul className="hero__media-cert" aria-label="Zertifizierungen">
             {certifications.map((c) => (
