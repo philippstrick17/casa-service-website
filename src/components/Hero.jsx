@@ -42,7 +42,7 @@ export default function Hero() {
         <div className="hero__media">
           <img
             src={asset(company.heroImage)}
-            alt="Immobilie im Rhein-Sieg-Kreis – Aufnahme aus der Region"
+            alt="Gebäude mit gepflegter Außenanlage im Rhein-Sieg-Kreis"
             width="940"
             height="500"
           />

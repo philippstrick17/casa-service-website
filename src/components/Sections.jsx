@@ -53,7 +53,7 @@ export function Audiences() {
               <div className="card__media">
                 <img
                   src={asset(a.image)}
-                  alt={`${a.title} – La Casa`}
+                  alt={`${a.title}: ${a.points[0]}`}
                   width="310"
                   height="255"
                   loading="lazy"
