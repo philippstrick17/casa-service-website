@@ -1,9 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { company, nav, asset } from "../data/site.js";
-import { IconArrow } from "./Icon.jsx";
+import { IconArrow, IconMail, IconPhone } from "./Icon.jsx";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+
+  // Menü bei Escape schließen und beim Wechsel auf Desktop ausblenden.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 860) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
 
   return (
     <header className="header">
@@ -33,23 +50,56 @@ export default function Header() {
 
         <button
           type="button"
-          className="nav-toggle"
+          className={`nav-toggle${open ? " is-open" : ""}`}
           aria-expanded={open}
           aria-controls="mobile-nav"
+          aria-label={open ? "Menü schließen" : "Menü öffnen"}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "Schließen" : "Menü"}
+          <span className="nav-toggle__bars" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
       </div>
 
-      {open && (
-        <nav id="mobile-nav" className="shell mobile-nav" aria-label="Mobile Navigation">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
-          ))}
-          <a href="#kontakt" onClick={() => setOpen(false)}>Kontakt</a>
+      <div
+        id="mobile-nav"
+        className={`mobile-nav${open ? " is-open" : ""}`}
+        aria-hidden={!open}
+      >
+        <nav className="shell mobile-nav__inner" aria-label="Mobile Navigation">
+          <ul className="mobile-nav__links">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} onClick={() => setOpen(false)}>
+                  {item.label}
+                  <IconArrow size={18} />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mobile-nav__footer">
+            <a
+              className="btn btn--primary"
+              href="#kontakt"
+              onClick={() => setOpen(false)}
+            >
+              Kontakt aufnehmen <IconArrow />
+            </a>
+            <div className="mobile-nav__contact">
+              <a href={`tel:${company.phoneHref}`} onClick={() => setOpen(false)}>
+                <IconPhone size={16} /> {company.phoneDisplay}
+              </a>
+              <a href={`mailto:${company.email}`} onClick={() => setOpen(false)}>
+                <IconMail size={16} /> {company.email}
+              </a>
+            </div>
+          </div>
         </nav>
-      )}
+      </div>
     </header>
   );
 }
