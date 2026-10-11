@@ -3,6 +3,12 @@
  * Alle Angaben stammen von der bisherigen Website www.casa-service.de.
  */
 
+/**
+ * Baut einen Pfad zu einer Datei in /public, der auch unter GitHub Pages
+ * (Unterordner) funktioniert.
+ */
+export const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+
 export const company = {
   name: "La Casa",
   full: "La Casa Immobilienservice",
@@ -18,6 +24,8 @@ export const company = {
   emailObfuscated: "info(at)casa-service.de",
   website: "www.casa-service.de",
   facebook: "https://www.facebook.com/LaCasa.Immobilienservice",
+  logo: "img/logo.png",
+  heroImage: "img/homepage/Start_001.jpg",
   region: "Siegburg · Rhein-Sieg-Kreis",
   languages: ["Deutsch"],
   countries: ["Deutschland", "Schweiz"],
@@ -45,6 +53,7 @@ export const audiences = [
   {
     id: "privatkunden",
     title: "Privatkunden",
+    image: "img/homepage/privatkunden_startseite.jpg",
     text: "Für Eigentümer, Vermieter und Selbstnutzer, die ihre Immobilie fachgerecht betreuen, prüfen oder sanieren lassen wollen.",
     points: [
       "Beratung rund um die eigene Immobilie",
@@ -55,6 +64,7 @@ export const audiences = [
   {
     id: "immobilienwirtschaft",
     title: "Immobilienwirtschaft",
+    image: "img/homepage/immobilienwirtschaft_startseite.jpg",
     text: "Für Verwalter, Investoren und Bestandshalter, die verlässliche Dienstleistungen und belastbare Unterlagen benötigen.",
     points: [
       "Betreuung von Beständen und Objekten",
@@ -65,6 +75,7 @@ export const audiences = [
   {
     id: "versicherungswirtschaft",
     title: "Versicherungswirtschaft",
+    image: "img/homepage/versicherungswirtschaft_startseite.jpg",
     text: "Für Versicherer und Sachverständige bei der Bewertung, Dokumentation und Sanierung von Schadenfällen.",
     points: [
       "Bewertung und Einschätzung",

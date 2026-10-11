@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { company, nav } from "../data/site.js";
+import { company, nav, asset } from "../data/site.js";
 import { IconArrow } from "./Icon.jsx";
 
 export default function Header() {
@@ -9,9 +9,14 @@ export default function Header() {
     <header className="header">
       <div className="shell header__inner">
         <a className="brand" href="#top" aria-label={`${company.name} – Startseite`}>
-          <span className="brand__mark" aria-hidden="true">LC</span>
+          <img
+            className="brand__logo"
+            src={asset(company.logo)}
+            width="108"
+            height="82"
+            alt={`${company.full} – Logo`}
+          />
           <span className="brand__text">
-            <span className="brand__name">{company.name}</span>
             <span className="brand__sub">Immobilienservice</span>
           </span>
         </a>

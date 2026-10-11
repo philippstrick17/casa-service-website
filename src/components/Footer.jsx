@@ -1,4 +1,4 @@
-import { company, nav } from "../data/site.js";
+import { company, nav, asset } from "../data/site.js";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -9,11 +9,13 @@ export default function Footer() {
         <div className="footer__grid">
           <div>
             <a className="brand" href="#top">
-              <span className="brand__mark" aria-hidden="true">LC</span>
-              <span className="brand__text">
-                <span className="brand__name">{company.name}</span>
-                <span className="brand__sub">Immobilienservice</span>
-              </span>
+              <img
+                className="brand__logo"
+                src={asset(company.logo)}
+                width="108"
+                height="82"
+                alt={`${company.full} – Logo`}
+              />
             </a>
             <p style={{ color: "var(--ink-soft)", fontSize: "15px", marginTop: "18px", maxWidth: "320px" }}>
               Zertifizierter Fachbetrieb für Trinkwasserhygiene, Zementestriche und
@@ -35,7 +37,11 @@ export default function Footer() {
             <ul>
               <li><a href={`tel:${company.phoneHref}`}>{company.phoneDisplay}</a></li>
               <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
-              <li><a href={company.facebook} target="_blank" rel="noreferrer">Facebook</a></li>
+              <li>
+                <a className="social-link" href={company.facebook} target="_blank" rel="noreferrer">
+                  <img src={asset("img/icon_facebook.gif")} width="16" height="16" alt="" /> Facebook
+                </a>
+              </li>
               <li><span style={{ color: "var(--ink-soft)", fontSize: "15px" }}>{company.street}, {company.zip} {company.city}</span></li>
             </ul>
           </div>

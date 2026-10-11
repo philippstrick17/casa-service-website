@@ -4,6 +4,7 @@ import {
   expertise,
   processSteps,
   company,
+  asset,
 } from "../data/site.js";
 
 /** Band mit den drei Zertifizierungen. */
@@ -48,15 +49,26 @@ export function Audiences() {
         </div>
         <div className="cards cards--3">
           {audiences.map((a, i) => (
-            <article className="card" key={a.id}>
-              <span className="card__index">0{i + 1}</span>
-              <h3>{a.title}</h3>
-              <p>{a.text}</p>
-              <ul>
-                {a.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
+            <article className="card card--media" key={a.id}>
+              <div className="card__media">
+                <img
+                  src={asset(a.image)}
+                  alt={`${a.title} – La Casa`}
+                  width="310"
+                  height="255"
+                  loading="lazy"
+                />
+                <span className="card__index">0{i + 1}</span>
+              </div>
+              <div className="card__body">
+                <h3>{a.title}</h3>
+                <p>{a.text}</p>
+                <ul>
+                  {a.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
             </article>
           ))}
         </div>

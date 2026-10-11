@@ -1,4 +1,4 @@
-import { company, certifications } from "../data/site.js";
+import { company, certifications, asset } from "../data/site.js";
 import { IconArrow, IconCheck } from "./Icon.jsx";
 
 export default function Hero() {
@@ -39,20 +39,22 @@ export default function Hero() {
           </div>
         </div>
 
-        <aside className="hero__card" aria-label="Überblick unserer Fachgebiete">
-          <span className="eyebrow">Zertifiziert</span>
-          <h3>Fachbetrieb für anspruchsvolle Aufgaben</h3>
-          <ul>
+        <div className="hero__media">
+          <img
+            src={asset(company.heroImage)}
+            alt="Immobilie im Rhein-Sieg-Kreis – Aufnahme aus der Region"
+            width="940"
+            height="500"
+          />
+          <ul className="hero__media-cert" aria-label="Zertifizierungen">
             {certifications.map((c) => (
               <li key={c.title}>
-                <IconCheck size={18} />
-                <span>
-                  <strong>{c.title}</strong> — {c.subtitle}
-                </span>
+                <IconCheck size={16} />
+                <span><strong>{c.title}</strong> {c.subtitle}</span>
               </li>
             ))}
           </ul>
-        </aside>
+        </div>
       </div>
     </section>
   );

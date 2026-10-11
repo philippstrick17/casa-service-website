@@ -124,21 +124,9 @@ img { max-width: 100%; display: block; }
   justify-content: space-between;
   height: 72px;
 }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand__mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--berry);
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 600;
-}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand__logo { height: 46px; width: auto; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand__name { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
 .brand__sub { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 .nav { display: none; gap: 32px; }
@@ -192,18 +180,28 @@ img { max-width: 100%; display: block; }
 .hero__trust b { font-family: var(--font-display); font-size: 26px; font-weight: 500; }
 .hero__trust span { font-size: 13px; color: var(--muted); }
 
-.hero__card {
-  background: var(--ink);
-  color: #fff;
+.hero__media { display: flex; flex-direction: column; gap: 16px; }
+.hero__media img {
+  width: 100%;
+  height: auto;
   border-radius: 20px;
-  padding: 36px;
+  border: 1px solid var(--line);
+  object-fit: cover;
 }
-.hero__card .eyebrow { color: #f0a9c9; }
-.hero__card h3 { color: #fff; font-size: 24px; margin: 14px 0 20px; }
-.hero__card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.hero__card li { display: flex; gap: 12px; font-size: 15px; color: #d9d7dc; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-.hero__card li:last-child { border-bottom: none; padding-bottom: 0; }
-.hero__card li svg { flex: none; margin-top: 3px; color: #f0a9c9; }
+.hero__media-cert {
+  list-style: none;
+  margin: 0;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hero__media-cert li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-soft); }
+.hero__media-cert svg { flex: none; color: var(--berry); }
+.hero__media-cert strong { color: var(--ink); font-weight: 600; }
 
 /* ------------------------------------------------------------------
    Zertifikate-Band
@@ -223,15 +221,29 @@ img { max-width: 100%; display: block; }
 .card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 34px 30px;
   background: var(--white);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   transition: border-color 0.25s ease;
 }
 .card:hover { border-color: var(--ink); }
-.card__index { font-family: var(--font-display); font-size: 15px; color: var(--berry); }
-.card h3 { font-size: 23px; margin: 16px 0 12px; }
+.card__media { position: relative; overflow: hidden; background: var(--surface); aspect-ratio: 5 / 4; }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.card:hover .card__media img { transform: scale(1.04); }
+.card__index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--berry);
+  font-family: var(--font-display);
+  font-size: 14px;
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+.card__body { padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1; }
+.card h3 { font-size: 23px; margin: 0 0 12px; }
 .card p { font-size: 15px; color: var(--ink-soft); }
 .card ul { list-style: none; margin: 22px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
 .card li { font-size: 14px; color: var(--ink-soft); display: flex; gap: 10px; align-items: flex-start; }
@@ -312,6 +324,7 @@ img { max-width: 100%; display: block; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .footer a { font-size: 15px; color: var(--ink-soft); }
 .footer a:hover { color: var(--berry); }
+.social-link { display: inline-flex; align-items: center; gap: 8px; }
 .footer__bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: var(--muted); }
 
 .sr-only {
