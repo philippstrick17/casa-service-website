@@ -1,0 +1,59 @@
+import { company, certifications } from "../data/site.js";
+import { IconArrow, IconCheck } from "./Icon.jsx";
+
+export default function Hero() {
+  return (
+    <section className="hero" id="top">
+      <div className="shell hero__grid">
+        <div>
+          <span className="hero__region">{company.region}</span>
+          <h1>
+            Ihre <em>Immobilien-</em>
+            <br />Spezialisten
+          </h1>
+          <p className="hero__lead">
+            Rund um Immobilie, Wasser und Gebäude – von der Beratung bis zur
+            fachgerechten Ausführung. Als zertifizierter Fachbetrieb übernehmen wir
+            Aufgaben, die Sorgfalt, Nachweise und Erfahrung verlangen.
+          </p>
+          <div className="hero__actions">
+            <a className="btn btn--primary" href="#leistungen">
+              Leistungen ansehen <IconArrow />
+            </a>
+            <a className="btn btn--ghost" href="#kontakt">Kontakt aufnehmen</a>
+          </div>
+
+          <div className="hero__trust">
+            <div>
+              <b>Seit {company.since}</b>
+              <span>in Siegburg zuhause</span>
+            </div>
+            <div>
+              <b>3</b>
+              <span>zertifizierte Fachgebiete</span>
+            </div>
+            <div>
+              <b>VDI · TRGS 519</b>
+              <span>geprüfte Standards</span>
+            </div>
+          </div>
+        </div>
+
+        <aside className="hero__card" aria-label="Überblick unserer Fachgebiete">
+          <span className="eyebrow">Zertifiziert</span>
+          <h3>Fachbetrieb für anspruchsvolle Aufgaben</h3>
+          <ul>
+            {certifications.map((c) => (
+              <li key={c.title}>
+                <IconCheck size={18} />
+                <span>
+                  <strong>{c.title}</strong> — {c.subtitle}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </section>
+  );
+}
