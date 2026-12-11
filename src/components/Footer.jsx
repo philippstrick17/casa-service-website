@@ -50,7 +50,8 @@ export default function Footer() {
         <div className="footer__bottom">
           <span>© {year} {company.full} · Alle Rechte vorbehalten.</span>
           <span>
-            <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a>
+            <a href={asset("impressum.html")}>Impressum</a> ·{" "}
+            <a href={asset("datenschutz.html")}>Datenschutz</a>
           </span>
         </div>
       </div>

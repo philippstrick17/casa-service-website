@@ -1,14 +1,31 @@
 import { useState } from "react";
-import { company } from "../data/site.js";
+import { asset, company } from "../data/site.js";
 import { IconMail, IconPhone, IconPin } from "./Icon.jsx";
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [emailPrepared, setEmailPrepared] = useState(false);
 
-  // Aktuell ohne Backend: Der Versand wird später an einen Dienst angebunden.
   function handleSubmit(e) {
     e.preventDefault();
-    setSent(true);
+    const formData = new FormData(e.currentTarget);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const body = [
+      `Name: ${name}`,
+      `E-Mail: ${email}`,
+      ...(phone ? [`Telefon: ${phone}`] : []),
+      "",
+      "Nachricht:",
+      message,
+    ].join("\n");
+    const subject = `Kontaktanfrage über die Website von ${company.name}`;
+
+    window.location.href =
+      `mailto:${company.email}?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+    setEmailPrepared(true);
   }
 
   return (
@@ -50,35 +67,35 @@ export default function Contact() {
         </div>
 
         <form className="contact__form" onSubmit={handleSubmit} aria-label="Kontaktformular">
-          {sent ? (
-            <p className="form__ok">
-              Vielen Dank für Ihre Nachricht. Wir melden uns in Kürze bei Ihnen.
+          <div className="field">
+            <label htmlFor="name">Name</label>
+            <input id="name" name="name" type="text" autoComplete="name" required />
+          </div>
+          <div className="field">
+            <label htmlFor="email">E-Mail</label>
+            <input id="email" name="email" type="email" autoComplete="email" required />
+          </div>
+          <div className="field">
+            <label htmlFor="phone">Telefon (optional)</label>
+            <input id="phone" name="phone" type="tel" autoComplete="tel" />
+          </div>
+          <div className="field">
+            <label htmlFor="message">Ihre Nachricht</label>
+            <textarea id="message" name="message" rows={4} required />
+          </div>
+          <button className="btn btn--primary" type="submit">E-Mail vorbereiten</button>
+          {emailPrepared && (
+            <p className="contact__status" role="status" aria-live="polite">
+              Dein E-Mail-Programm sollte sich mit der vorbereiteten Nachricht
+              öffnen. Sende sie dort selbst ab. Falls sich kein Programm öffnet,
+              schreibe direkt an <a href={`mailto:${company.email}`}>{company.email}</a>.
             </p>
-          ) : (
-            <>
-              <div className="field">
-                <label htmlFor="name">Name</label>
-                <input id="name" name="name" type="text" autoComplete="name" required />
-              </div>
-              <div className="field">
-                <label htmlFor="email">E-Mail</label>
-                <input id="email" name="email" type="email" autoComplete="email" required />
-              </div>
-              <div className="field">
-                <label htmlFor="phone">Telefon (optional)</label>
-                <input id="phone" name="phone" type="tel" autoComplete="tel" />
-              </div>
-              <div className="field">
-                <label htmlFor="message">Ihre Nachricht</label>
-                <textarea id="message" name="message" rows={4} required />
-              </div>
-              <button className="btn btn--primary" type="submit">Nachricht senden</button>
-              <p className="contact__note">
-                Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur
-                Beantwortung der Anfrage zu. Details folgen mit der Datenschutzerklärung.
-              </p>
-            </>
           )}
+          <p className="contact__note">
+            Beim Klick wird dein E-Mail-Programm geöffnet. Die Nachricht wird erst
+            gesendet, wenn du dort auf „Senden“ klickst. Weitere Hinweise stehen in
+            der <a href={asset("datenschutz.html")}>Datenschutzerklärung</a>.
+          </p>
         </form>
       </div>
     </section>
