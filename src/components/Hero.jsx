@@ -6,24 +6,24 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="shell hero__grid">
         <div>
-          <span className="hero__region">{company.region}</span>
-          <h1>
+          <span className="hero__region hero__stage hero__stage--1">{company.region}</span>
+          <h1 className="hero__stage hero__stage--2">
             Ihre <em>Immobilien-</em>
             <br />Spezialisten
           </h1>
-          <p className="hero__lead">
+          <p className="hero__lead hero__stage hero__stage--3">
             Rund um Immobilie, Wasser und Gebäude – von der Beratung bis zur
             fachgerechten Ausführung. Als zertifizierter Fachbetrieb übernehmen wir
             Aufgaben, die Sorgfalt, Nachweise und Erfahrung verlangen.
           </p>
-          <div className="hero__actions">
+          <div className="hero__actions hero__stage hero__stage--4">
             <a className="btn btn--primary" href="#leistungen">
               Leistungen ansehen <IconArrow />
             </a>
             <a className="btn btn--ghost" href="#kontakt">Kontakt aufnehmen</a>
           </div>
 
-          <div className="hero__trust">
+          <div className="hero__trust hero__stage hero__stage--5">
             <div>
               <b>Seit {company.since}</b>
               <span>in Siegburg zuhause</span>

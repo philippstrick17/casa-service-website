@@ -56,8 +56,14 @@ export default function Header() {
           aria-label={open ? "Menü schließen" : "Menü öffnen"}
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="nav-toggle__bars" aria-hidden="true">
-            <span />
+          <span className="nav-toggle__icon nav-toggle__icon--menu" aria-hidden="true">
+            <span className="nav-toggle__bars">
+              <span />
+              <span />
+              <span />
+            </span>
+          </span>
+          <span className="nav-toggle__icon nav-toggle__icon--close" aria-hidden="true">
             <span />
             <span />
           </span>
@@ -69,36 +75,38 @@ export default function Header() {
         className={`mobile-nav${open ? " is-open" : ""}`}
         aria-hidden={!open}
       >
-        <nav className="shell mobile-nav__inner" aria-label="Mobile Navigation">
-          <ul className="mobile-nav__links">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} onClick={() => setOpen(false)}>
-                  {item.label}
-                  <IconArrow size={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="mobile-nav__clip">
+          <nav className="shell mobile-nav__inner" aria-label="Mobile Navigation">
+            <ul className="mobile-nav__links">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} onClick={() => setOpen(false)}>
+                    {item.label}
+                    <IconArrow size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
 
-          <div className="mobile-nav__footer">
-            <a
-              className="btn btn--primary"
-              href="#kontakt"
-              onClick={() => setOpen(false)}
-            >
-              Kontakt aufnehmen <IconArrow />
-            </a>
-            <div className="mobile-nav__contact">
-              <a href={`tel:${company.phoneHref}`} onClick={() => setOpen(false)}>
-                <IconPhone size={16} /> {company.phoneDisplay}
+            <div className="mobile-nav__footer">
+              <a
+                className="btn btn--primary"
+                href="#kontakt"
+                onClick={() => setOpen(false)}
+              >
+                Kontakt aufnehmen <IconArrow />
               </a>
-              <a href={`mailto:${company.email}`} onClick={() => setOpen(false)}>
-                <IconMail size={16} /> {company.email}
-              </a>
+              <div className="mobile-nav__contact">
+                <a href={`tel:${company.phoneHref}`} onClick={() => setOpen(false)}>
+                  <IconPhone size={16} /> {company.phoneDisplay}
+                </a>
+                <a href={`mailto:${company.email}`} onClick={() => setOpen(false)}>
+                  <IconMail size={16} /> {company.email}
+                </a>
+              </div>
             </div>
-          </div>
-        </nav>
+          </nav>
+        </div>
       </div>
     </header>
   );
