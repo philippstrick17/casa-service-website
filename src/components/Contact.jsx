@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { asset, company } from "../data/site.js";
 import { IconMail, IconPhone, IconPin } from "./Icon.jsx";
 
@@ -31,36 +31,36 @@ export default function Contact() {
   return (
     <section className="section section--surface" id="kontakt">
       <div className="shell contact">
-        <div>
+        <div className="contact__intro">
           <span className="eyebrow">Kontakt</span>
           <h2>Sprechen wir über Ihr Anliegen</h2>
-          <p style={{ color: "var(--ink-soft)", fontSize: "16px", marginTop: "16px", maxWidth: "460px" }}>
+          <p className="contact__lead">
             Rufen Sie an oder schreiben Sie uns kurz, worum es geht. Wir melden uns
-            zeitnah mit einer Einschätzung zurück.
+            zeitnah mit einer fachlichen Einschätzung.
           </p>
 
           <ul className="contact__list">
             <li>
               <IconPin />
               <div>
-                <b>Adresse</b>
-                <span>
+                <p className="contact__label">Adresse</p>
+                <p className="contact__value">
                   {company.name} · {company.street}, {company.zip} {company.city}
-                </span>
+                </p>
               </div>
             </li>
             <li>
               <IconPhone />
               <div>
-                <b>Telefon</b>
-                <a href={`tel:${company.phoneHref}`}>{company.phoneDisplay}</a>
+                <p className="contact__label">Telefon</p>
+                <a className="contact__value" href={`tel:${company.phoneHref}`}>{company.phoneDisplay}</a>
               </div>
             </li>
             <li>
               <IconMail />
               <div>
-                <b>E-Mail</b>
-                <a href={`mailto:${company.email}`}>{company.email}</a>
+                <p className="contact__label">E-Mail</p>
+                <a className="contact__value" href={`mailto:${company.email}`}>{company.email}</a>
               </div>
             </li>
           </ul>
@@ -81,20 +81,19 @@ export default function Contact() {
           </div>
           <div className="field">
             <label htmlFor="message">Ihre Nachricht</label>
-            <textarea id="message" name="message" rows={4} required />
+            <textarea id="message" name="message" rows={5} required />
           </div>
           <button className="btn btn--primary" type="submit">E-Mail vorbereiten</button>
           {emailPrepared && (
             <p className="contact__status" role="status" aria-live="polite">
-              Dein E-Mail-Programm sollte sich mit der vorbereiteten Nachricht
-              öffnen. Sende sie dort selbst ab. Falls sich kein Programm öffnet,
-              schreibe direkt an <a href={`mailto:${company.email}`}>{company.email}</a>.
+              Ihr E-Mail-Programm sollte sich mit der vorbereiteten Nachricht öffnen.
+              Falls nicht, schreiben Sie direkt an <a href={`mailto:${company.email}`}>{company.email}</a>.
             </p>
           )}
           <p className="contact__note">
-            Beim Klick wird dein E-Mail-Programm geöffnet. Die Nachricht wird erst
-            gesendet, wenn du dort auf „Senden“ klickst. Weitere Hinweise stehen in
-            der <a href={asset("datenschutz.html")}>Datenschutzerklärung</a>.
+            Beim Klick öffnet sich Ihr E-Mail-Programm. Die Nachricht wird erst gesendet,
+            wenn Sie sie dort absenden. Details in der{" "}
+            <a href={asset("datenschutz.html")}>Datenschutzerklärung</a>.
           </p>
         </form>
       </div>

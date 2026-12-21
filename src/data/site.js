@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Zentrale Inhalts- und Firmendaten.
  * Alle Angaben stammen von der bisherigen Website www.casa-service.de.
  */
@@ -45,7 +45,7 @@ export const certifications = [
   {
     title: "TRGS 519",
     subtitle: "Asbest",
-    text: "Zertifizierter Fachbetrieb zur Bewertung, Sanierung und zum Umgang von Asbeststoffen gemäß TRGS 519.",
+    text: "Zertifizierter Fachbetrieb für die Bewertung, Sanierung und den Umgang mit Asbest gemäß TRGS 519.",
   },
 ];
 
@@ -54,8 +54,8 @@ export const audiences = [
     id: "privatkunden",
     title: "Privatkunden",
     image: "img/homepage/privatkunden_startseite.jpg",
-    imageAlt: "Privatkunden: Beratung rund um die eigene Immobilie",
-    text: "Für Eigentümer, Vermieter und Selbstnutzer, die ihre Immobilie fachgerecht betreuen, prüfen oder sanieren lassen wollen.",
+    imageAlt: "Beratung für Eigentümer und Privatkunden",
+    text: "Für Eigentümer, Vermieter und Selbstnutzer, die ihre Immobilie fachgerecht prüfen, betreuen oder sanieren lassen wollen.",
     points: [
       "Beratung rund um die eigene Immobilie",
       "Prüfung und Bewertung vor Ort",
@@ -66,8 +66,8 @@ export const audiences = [
     id: "immobilienwirtschaft",
     title: "Immobilienwirtschaft",
     image: "img/homepage/immobilienwirtschaft_startseite.jpg",
-    imageAlt: "Immobilienwirtschaft: Betreuung von Beständen und Objekten",
-    text: "Für Verwalter, Investoren und Bestandshalter, die verlässliche Dienstleistungen und belastbare Unterlagen benötigen.",
+    imageAlt: "Betreuung von Beständen und Objekten für die Immobilienwirtschaft",
+    text: "Für Verwalter, Investoren und Bestandshalter, die verlässliche Leistungen und nachvollziehbare Unterlagen benötigen.",
     points: [
       "Betreuung von Beständen und Objekten",
       "Nachvollziehbare Nachweise",
@@ -78,8 +78,8 @@ export const audiences = [
     id: "versicherungswirtschaft",
     title: "Versicherungswirtschaft",
     image: "img/homepage/versicherungswirtschaft_startseite.jpg",
-    imageAlt: "Versicherungswirtschaft: Bewertung und Einschätzung",
-    text: "Für Versicherer und Sachverständige bei der Bewertung, Dokumentation und Sanierung von Schadenfällen.",
+    imageAlt: "Bewertung und Dokumentation für die Versicherungswirtschaft",
+    text: "Für Versicherer und Sachverständige bei der Bewertung, Dokumentation und Sanierung von Schadensfällen.",
     points: [
       "Bewertung und Einschätzung",
       "Dokumentation für die Regulierung",
@@ -99,24 +99,24 @@ export const expertise = [
   {
     id: "zementestriche",
     title: "Zementestriche",
-    badge: "Fachbetrieb für die Gestaltung",
-    text: "Als Fachbetrieb gestalten und erstellen wir Zementestriche für Neubau und Bestand – mit Blick auf Untergrund, Aufbau und spätere Nutzung.",
+    badge: "Fachbetrieb für Estricharbeiten",
+    text: "Wir planen und erstellen Zementestriche für Neubau und Bestand – passend zum Untergrund, Aufbau und zur späteren Nutzung.",
     items: ["Untergrundprüfung", "Aufbau und Gestaltung", "Ausführung", "Abnahme"],
   },
   {
     id: "asbest",
-    title: "Asbest & TRGS 519",
+    title: "Asbest nach TRGS 519",
     badge: "Zertifizierter Fachbetrieb",
-    text: "Wir bewerten asbesthaltige Baustoffe, planen die Sanierung und übernehmen den fachgerechten Umgang – nach den Vorgaben der TRGS 519.",
+    text: "Wir bewerten asbesthaltige Baustoffe, planen die Sanierung und übernehmen den fachgerechten Umgang nach den Vorgaben der TRGS 519.",
     items: ["Bewertung", "Sanierungskonzept", "Sanierung", "Entsorgungsnachweis"],
   },
 ];
 
 export const processSteps = [
   { step: "01", title: "Anfrage", text: "Sie schildern uns Ihr Anliegen – telefonisch oder per E-Mail." },
-  { step: "02", title: "Bewertung", text: "Wir prüfen die Situation und klären, was fachlich nötig ist." },
-  { step: "03", title: "Ausführung", text: "Wir erledigen die Arbeiten fachgerecht und sauber." },
-  { step: "04", title: "Dokumentation", text: "Sie erhalten Unterlagen und Nachweise für Ihre Unterlagen." },
+  { step: "02", title: "Bewertung", text: "Wir prüfen die Situation vor Ort und klären den fachlichen Bedarf." },
+  { step: "03", title: "Ausführung", text: "Wir führen die Arbeiten fachgerecht und sauber aus." },
+  { step: "04", title: "Dokumentation", text: "Sie erhalten die Unterlagen und Nachweise für Ihre Akten." },
 ];
 
 export const nav = [
@@ -128,22 +128,22 @@ export const nav = [
 
 export const sectionContent = {
   certifications: {
-    eyebrow: "Nachgewiesene Qualifikation",
-    title: "Zertifiziert, wo es darauf ankommt",
+    eyebrow: "Nachweise",
+    title: "Zertifizierte Fachbetriebe",
     description:
-      "Unsere Fachgebiete sind geprüft und dokumentiert – damit Sie sich auf die Ausführung verlassen können.",
+      "Unsere Fachgebiete sind geprüft und dokumentiert. Das gibt Ihnen klare Nachweise für Betrieb, Verwaltung und Regulierung.",
   },
   audiences: {
-    eyebrow: "Für wen wir arbeiten",
-    title: "Drei Bereiche, ein Anspruch",
+    eyebrow: "Auftraggeber",
+    title: "Für Eigentümer, Verwaltungen und Versicherer",
     description:
-      "Ob privat, verwaltend oder versichernd – wir richten uns nach dem, was Ihr Objekt und Ihre Situation verlangen.",
+      "Die Aufgaben unterscheiden sich – der Anspruch bleibt gleich: klare Bewertung, saubere Ausführung, nachvollziehbare Unterlagen.",
   },
   expertise: {
     eyebrow: "Fachgebiete",
-    title: "Wo wir zu Hause sind",
+    title: "Drei Leistungen mit klarer Dokumentation",
     description:
-      "Drei Felder, in denen wir als Fachbetrieb arbeiten – und in denen Nachweis, Sorgfalt und Erfahrung zählen.",
+      "In diesen Bereichen arbeiten wir als Fachbetrieb. Jeder Einsatz wird fachlich geprüft, ausgeführt und dokumentiert.",
   },
   about: {
     eyebrow: "Über uns",
@@ -153,17 +153,17 @@ export const sectionContent = {
       expertise: "Fachgebiete",
       countries: "im Einsatz",
     },
-    countries: "DE · CH",
+    countries: "DE / CH",
     paragraphs: [
       `La Casa ist ein Immobilienservice aus Siegburg. Seit ${company.since} begleiten wir Eigentümer, Verwalter und Versicherer bei Aufgaben rund um Immobilie, Trinkwasser und Gebäude.`,
-      "Was uns auszeichnet, ist die Verbindung aus kaufmännischem Blick und handwerklicher Fachkunde: Wir bewerten eine Situation, sagen offen, was nötig ist – und führen die Arbeiten fachgerecht aus.",
-      "Als Fachbetrieb für Trinkwasserhygiene, Zementestriche und Asbestarbeiten nach TRGS 519 stehen wir für geprüfte Standards und nachvollziehbare Dokumentation.",
+      "Wir verbinden kaufmännische Bewertung mit handwerklicher Ausführung: erst die Situation prüfen, dann klar sagen, was nötig ist, und die Arbeiten fachgerecht umsetzen.",
+      "Als Fachbetrieb für Trinkwasserhygiene, Zementestriche und Asbestarbeiten nach TRGS 519 arbeiten wir nach geprüften Standards und mit nachvollziehbarer Dokumentation.",
     ],
   },
   process: {
-    eyebrow: "Zusammenarbeit",
-    title: "So läuft es ab",
+    eyebrow: "Ablauf",
+    title: "Von der Anfrage bis zum Nachweis",
     description:
-      "Von der ersten Anfrage bis zur fertigen Dokumentation – klar und nachvollziehbar.",
+      "Ein klarer Ablauf, damit Sie wissen, was passiert und welche Unterlagen Sie am Ende erhalten.",
   },
 };

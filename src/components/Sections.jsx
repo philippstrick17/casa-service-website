@@ -1,4 +1,4 @@
-import {
+﻿import {
   certifications,
   audiences,
   expertise,
@@ -7,6 +7,7 @@ import {
   asset,
   sectionContent,
 } from "../data/site.js";
+import { IconCheck } from "./Icon.jsx";
 
 /** Band mit den drei Zertifizierungen. */
 export function Certifications() {
@@ -21,11 +22,14 @@ export function Certifications() {
         </div>
         <div className="certs">
           {certifications.map((c) => (
-            <div className="cert" key={c.title}>
-              <span className="cert__badge">{c.title}</span>
+            <article className="cert" key={c.title}>
+              <p className="cert__label">
+                <IconCheck size={16} />
+                <span>{c.title}</span>
+              </p>
               <h3>{c.subtitle}</h3>
-              <p>{c.text}</p>
-            </div>
+              <p className="cert__text">{c.text}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -54,13 +58,14 @@ export function Audiences() {
                   width="310"
                   height="255"
                   loading="lazy"
+                  decoding="async"
                 />
-                <span className="card__index">0{i + 1}</span>
               </div>
               <div className="card__body">
+                <p className="card__index">0{i + 1}</p>
                 <h3>{a.title}</h3>
-                <p>{a.text}</p>
-                <ul>
+                <p className="card__text">{a.text}</p>
+                <ul className="card__list">
                   {a.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
@@ -88,14 +93,14 @@ export function Expertise() {
         <div className="expertise">
           {expertise.map((e) => (
             <article className="exp" key={e.id}>
-              <span className="exp__badge">{e.badge}</span>
+              <p className="exp__badge">{e.badge}</p>
               <h3>{e.title}</h3>
-              <p>{e.text}</p>
-              <div className="exp__items">
+              <p className="exp__text">{e.text}</p>
+              <ul className="exp__items">
                 {e.items.map((it) => (
-                  <span key={it}>{it}</span>
+                  <li key={it}>{it}</li>
                 ))}
-              </div>
+              </ul>
             </article>
           ))}
         </div>
@@ -110,28 +115,29 @@ export function About() {
   return (
     <section className="section section--surface" id="ueber-uns">
       <div className="shell about">
-        <div>
+        <div className="about__intro">
           <span className="eyebrow">{content.eyebrow}</span>
-          <div className="about__facts">
+          <h2 className="about__title">Fachlich prüfen. Sauber umsetzen.</h2>
+          <dl className="about__facts">
             <div className="fact">
-              <b>{company.since}</b>
-              <span>{content.factLabels.founded}</span>
+              <dt>{company.since}</dt>
+              <dd>{content.factLabels.founded}</dd>
             </div>
             <div className="fact">
-              <b>{company.city}</b>
-              <span>{content.factLabels.city}</span>
+              <dt>{company.city}</dt>
+              <dd>{content.factLabels.city}</dd>
             </div>
             <div className="fact">
-              <b>{expertise.length}</b>
-              <span>{content.factLabels.expertise}</span>
+              <dt>{expertise.length}</dt>
+              <dd>{content.factLabels.expertise}</dd>
             </div>
             <div className="fact">
-              <b>{content.countries}</b>
-              <span>{content.factLabels.countries}</span>
+              <dt>{content.countries}</dt>
+              <dd>{content.factLabels.countries}</dd>
             </div>
-          </div>
+          </dl>
         </div>
-        <div>
+        <div className="about__text">
           {content.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -154,11 +160,11 @@ export function Process() {
         </div>
         <div className="steps">
           {processSteps.map((s) => (
-            <div className="step" key={s.step}>
-              <span className="step__no">{s.step}</span>
-              <h4>{s.title}</h4>
+            <article className="step" key={s.step}>
+              <p className="step__no">{s.step}</p>
+              <h3>{s.title}</h3>
               <p>{s.text}</p>
-            </div>
+            </article>
           ))}
         </div>
       </div>

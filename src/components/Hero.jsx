@@ -1,60 +1,66 @@
-import { company, certifications, asset } from "../data/site.js";
+﻿import { company, certifications, asset } from "../data/site.js";
 import { IconArrow, IconCheck } from "./Icon.jsx";
 
 export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="shell hero__grid">
-        <div>
-          <span className="hero__region hero__stage hero__stage--1">{company.region}</span>
-          <h1 className="hero__stage hero__stage--2">
-            Ihre <em>Immobilien-</em>
-            <br />Spezialisten
+        <div className="hero__copy">
+          <p className="hero__region">{company.region}</p>
+          <h1>
+            Immobilienservice
+            <span className="hero__title-line">für Gebäude, Wasser und Bestand</span>
           </h1>
-          <p className="hero__lead hero__stage hero__stage--3">
-            Rund um Immobilie, Wasser und Gebäude – von der Beratung bis zur
-            fachgerechten Ausführung. Als zertifizierter Fachbetrieb übernehmen wir
-            Aufgaben, die Sorgfalt, Nachweise und Erfahrung verlangen.
+          <p className="hero__lead">
+            La Casa betreut Immobilien in Siegburg und im Rhein-Sieg-Kreis. Wir prüfen
+            Trinkwasseranlagen, erstellen Zementestriche und übernehmen Asbestarbeiten
+            nach TRGS 519 – mit klarer Bewertung und nachvollziehbarer Dokumentation.
           </p>
-          <div className="hero__actions hero__stage hero__stage--4">
+          <div className="hero__actions">
             <a className="btn btn--primary" href="#leistungen">
               Leistungen ansehen <IconArrow />
             </a>
             <a className="btn btn--ghost" href="#kontakt">Kontakt aufnehmen</a>
           </div>
 
-          <div className="hero__trust hero__stage hero__stage--5">
-            <div>
-              <b>Seit {company.since}</b>
-              <span>in Siegburg zuhause</span>
+          <dl className="hero__facts">
+            <div className="hero__fact">
+              <dt>Seit {company.since}</dt>
+              <dd>in Siegburg tätig</dd>
             </div>
-            <div>
-              <b>3</b>
-              <span>zertifizierte Fachgebiete</span>
+            <div className="hero__fact">
+              <dt>3 Fachgebiete</dt>
+              <dd>zertifiziert dokumentiert</dd>
             </div>
-            <div>
-              <b>VDI · TRGS 519</b>
-              <span>geprüfte Standards</span>
+            <div className="hero__fact">
+              <dt>VDI · TRGS 519</dt>
+              <dd>geprüfte Standards</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
         <div className="hero__media">
-          <img
-            src={asset(company.heroImage)}
-            alt="Gebäude mit gepflegter Außenanlage im Rhein-Sieg-Kreis"
-            width="940"
-            height="500"
-            fetchPriority="high"
-          />
-          <ul className="hero__media-cert" aria-label="Zertifizierungen">
-            {certifications.map((c) => (
-              <li key={c.title}>
-                <IconCheck size={16} />
-                <span><strong>{c.title}</strong> {c.subtitle}</span>
-              </li>
-            ))}
-          </ul>
+          <figure className="hero__figure">
+            <img
+              src={asset(company.heroImage)}
+              alt="Wohngebäude mit gepflegter Außenanlage im Rhein-Sieg-Kreis"
+              width="940"
+              height="500"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </figure>
+          <div className="hero__proof" aria-label="Zertifizierungen">
+            <p className="hero__proof-label">Nachweise</p>
+            <ul className="hero__proof-list">
+              {certifications.map((c) => (
+                <li key={c.title}>
+                  <IconCheck size={16} />
+                  <span><strong>{c.title}</strong> <span className="hero__proof-sub">{c.subtitle}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

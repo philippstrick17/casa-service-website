@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { company, nav, asset } from "../data/site.js";
 import { IconArrow, IconMail, IconPhone } from "./Icon.jsx";
 
@@ -34,6 +34,7 @@ export default function Header() {
             alt={`${company.full} – Logo`}
           />
           <span className="brand__text">
+            <span className="brand__name">La Casa</span>
             <span className="brand__sub">Immobilienservice</span>
           </span>
         </a>

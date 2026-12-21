@@ -1,4 +1,4 @@
-import { asset, company } from "../data/site.js";
+﻿import { asset, company } from "../data/site.js";
 
 const pageContent = {
   impressum: {
@@ -108,6 +108,7 @@ export default function LegalPage({ type }) {
               alt={`${company.full} – Logo`}
             />
             <span className="brand__text">
+              <span className="brand__name">La Casa</span>
               <span className="brand__sub">Immobilienservice</span>
             </span>
           </a>
